@@ -59,7 +59,6 @@ export default async function AdminMembersPage() {
     <MembersTable
       header={
         <div className="space-y-1">
-          <h2 className="text-2xl font-semibold tracking-tight">Daftar Member</h2>
           <p className="text-sm text-muted-foreground">
             Kelola member dan detail trading.
           </p>

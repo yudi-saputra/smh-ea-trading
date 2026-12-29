@@ -50,7 +50,7 @@ export default async function AdminAccountDetailPage({ params }: Props) {
   const exp = expiryStatus(terminal.expiresAt);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 md:space-y-6">
       <div className="space-y-1">
         <h2 className="text-2xl font-semibold tracking-tight">{terminal.name}</h2>
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -81,7 +81,7 @@ export default async function AdminAccountDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3 md:gap-6">
         <Card className="stat-card">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">

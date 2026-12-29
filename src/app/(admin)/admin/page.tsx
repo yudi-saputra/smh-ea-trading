@@ -80,17 +80,12 @@ export default async function AdminDashboardPage() {
         }}
       />
 
-      <div className="grid grid-cols-1 gap-4 @3xl/main:grid-cols-2 @5xl/main:grid-cols-4">
-        <div className="@3xl/main:col-span-1 @5xl/main:col-span-2">
-          <MemberRegistrationsChart
-            data={registrationSeries}
-            total={registrationTotal}
-          />
-        </div>
-
-        <div className="@3xl/main:col-span-1 @5xl/main:col-span-2">
-          <TopMembersTable rows={topMembers} />
-        </div>
+      <div className="grid grid-cols-1 gap-4 @3xl/main:grid-cols-2 md:gap-6">
+        <MemberRegistrationsChart
+          data={registrationSeries}
+          total={registrationTotal}
+        />
+        <TopMembersTable rows={topMembers} />
       </div>
     </div>
   );

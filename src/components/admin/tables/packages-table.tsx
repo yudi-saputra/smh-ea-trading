@@ -392,7 +392,7 @@ export function PackagesTable({
         <DialogContent className="sm:max-w-[425px]">
           <form onSubmit={(e) => void handleCreate(e)} className="grid gap-4">
             <DialogHeader>
-              <DialogTitle>Tambah package</DialogTitle>
+              <DialogTitle>Tambah paket</DialogTitle>
               <DialogDescription>
                 Buat package baru untuk ditawarkan ke trader.
               </DialogDescription>
@@ -467,7 +467,7 @@ export function PackagesTable({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Hapus package?</AlertDialogTitle>
+            <AlertDialogTitle>Hapus paket?</AlertDialogTitle>
             <AlertDialogDescription>
               Package{" "}
               <span className="font-medium text-foreground">

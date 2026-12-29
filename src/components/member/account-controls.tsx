@@ -80,7 +80,7 @@ export function MemberAccountControls({
 
   return (
     <section className="overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3.5">
         <div className="min-w-0">
           <p className="type-ui font-semibold">EA Kontroler</p>
         </div>

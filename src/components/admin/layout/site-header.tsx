@@ -5,27 +5,19 @@ import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
-const TITLES: Record<string, string> = {
-  "/admin": "Dashboard",
-  "/admin/account": "Daftar Akun",
-  "/admin/banners": "Banner",
-  "/admin/packages": "Paket",
-  "/admin/affiliates": "Afiliator",
-  "/admin/members": "Member",
-  "/admin/users": "Pengguna",
-};
+// Same names as the sidebar menu.
+const TITLES: [prefix: string, title: string][] = [
+  ["/admin/account/", "Detail Akun"],
+  ["/admin/account", "Daftar Akun EA"],
+  ["/admin/members", "Daftar Member"],
+  ["/admin/banners", "Banner"],
+  ["/admin/packages", "Paket"],
+  ["/admin/affiliates", "Afiliator"],
+  ["/admin/users", "Pengguna"],
+];
 
 function titleForPath(pathname: string) {
-  if (TITLES[pathname]) return TITLES[pathname];
-  if (pathname.match(/^\/admin\/account\/[^/]+$/)) return "Detail akun";
-  if (pathname.startsWith("/admin/account/")) return "Daftar Akun";
-  if (pathname.startsWith("/admin/users")) return "Users";
-  if (pathname.startsWith("/admin/banners")) return "Banner Home";
-  if (pathname.startsWith("/admin/packages")) return "Package";
-  if (pathname.startsWith("/admin/affiliates")) return "Afiliator";
-  if (pathname.startsWith("/admin/members")) return "Member";
-  if (pathname === "/admin" || pathname.startsWith("/admin/")) return "Overview";
-  return "SMH";
+  return TITLES.find(([p]) => pathname.startsWith(p))?.[1] ?? "Dashboard";
 }
 
 export function SiteHeader() {

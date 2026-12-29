@@ -33,7 +33,6 @@ export default async function AdminPackagesPage() {
     <PackagesTable
       header={
         <div className="space-y-1">
-          <h2 className="text-2xl font-semibold tracking-tight">Package</h2>
           <p className="text-sm text-muted-foreground">
             Kelola daftar package yang tersedia untuk trader.
           </p>

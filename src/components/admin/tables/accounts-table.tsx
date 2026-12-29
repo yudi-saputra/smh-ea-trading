@@ -11,7 +11,7 @@ import {
   type ColumnDef,
   type VisibilityState,
 } from "@tanstack/react-table";
-import { CopyIcon, EyeIcon, KeyRoundIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { CopyIcon, EyeIcon, EyeOffIcon, KeyRoundIcon, PencilIcon, PlusIcon, ScanEyeIcon, Trash2Icon } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -84,6 +84,8 @@ export type AccountRow = {
   id: string;
   terminalId: string;
   name: string;
+  /** Hidden from Staff. */
+  hidden: boolean;
   online: boolean;
   eaStatus: string;
   balance: string | null;
@@ -379,6 +381,35 @@ export function AccountsTable({
     }
   }
 
+  async function toggleHidden(row: AccountRow) {
+    const hidden = !row.hidden;
+    setError(null);
+    setBusyId(row.id);
+    try {
+      const res = await fetch(`/api/account/${row.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hidden }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error ?? "Gagal mengubah visibilitas akun");
+        return;
+      }
+      setData((prev) =>
+        prev.map((r) => (r.id === row.id ? { ...r, hidden } : r)),
+      );
+      toast.success(
+        hidden ? "Akun disembunyikan dari Staff" : "Akun ditampilkan ke Staff",
+      );
+      router.refresh();
+    } catch {
+      setError("Kesalahan jaringan");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   async function confirmGenerateKey() {
     if (!generateRow) return;
     const row = generateRow;
@@ -446,8 +477,11 @@ export function AccountsTable({
           const name = row.original.ownerName?.trim();
           const email = row.original.ownerEmail;
           return (
-            <span className="font-medium">
+            <span className="flex items-center gap-2 font-medium">
               {name || email || "—"}
+              {row.original.hidden ? (
+                <Badge variant="secondary">Tersembunyi</Badge>
+              ) : null}
             </span>
           );
         },
@@ -573,6 +607,15 @@ export function AccountsTable({
                   onClick={() => openEdit(r)}
                 >
                   <PencilIcon />
+                </DataTableAction>
+              ) : null}
+              {canMutate ? (
+                <DataTableAction
+                  label={r.hidden ? "Tampilkan ke Staff" : "Sembunyikan dari Staff"}
+                  disabled={busy}
+                  onClick={() => void toggleHidden(r)}
+                >
+                  {r.hidden ? <ScanEyeIcon /> : <EyeOffIcon />}
                 </DataTableAction>
               ) : null}
               {canMutate ? (

@@ -91,7 +91,7 @@ export default async function MemberAccountDetailPage({ params }: Props) {
   );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 md:space-y-5">
       <MemberAutoRefresh />
 
       <MemberAccountPowerSwitch

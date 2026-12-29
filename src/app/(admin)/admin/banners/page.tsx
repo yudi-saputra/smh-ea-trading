@@ -15,7 +15,6 @@ export default async function AdminBannersPage() {
     <AdminBannerManager
       header={
         <div className="space-y-1">
-          <h2 className="text-2xl font-semibold tracking-tight">Banner</h2>
           <p className="text-sm text-muted-foreground">
             Kelola slide banner di beranda member.
           </p>

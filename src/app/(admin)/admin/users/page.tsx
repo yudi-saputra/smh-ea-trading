@@ -40,7 +40,6 @@ export default async function AdminUsersPage() {
     <UsersTable
       header={
         <div className="space-y-1">
-          <h2 className="text-2xl font-semibold tracking-tight">Daftar Pengguna</h2>
           <p className="text-sm text-muted-foreground">
             {isSuperAdmin
               ? "Kelola akun Super Admin dan Staff."

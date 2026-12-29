@@ -125,8 +125,8 @@ export function LotSimulator({ defaults }: { defaults?: LotSimDefaults }) {
   }
 
   return (
-    <div className="space-y-5">
-      <section className="space-y-3 rounded-lg border border-border/80 bg-card p-4">
+    <div className="space-y-4 md:space-y-5">
+      <section className="space-y-3 rounded-2xl border border-border/80 bg-card p-4">
         <div className="space-y-1.5">
           <p className="type-caption font-medium text-muted-foreground">
             Mode Kenaikan Lot
@@ -246,9 +246,9 @@ export function LotSimulator({ defaults }: { defaults?: LotSimDefaults }) {
       </section>
 
       {(busy || result) ? (
-      <div ref={outRef} className="scroll-mt-4 space-y-5">
+      <div ref={outRef} className="scroll-mt-4 space-y-4 md:space-y-5">
       {busy && !result ? (
-        <div className="flex items-center justify-center gap-2 rounded-lg border border-border/80 bg-card py-10 text-muted-foreground">
+        <div className="flex items-center justify-center gap-2 rounded-2xl border border-border/80 bg-card py-10 text-muted-foreground">
           <LoaderCircleIcon className="size-5 animate-spin" aria-hidden />
           <p className="type-ui">Menghitung simulasi…</p>
         </div>
@@ -257,7 +257,7 @@ export function LotSimulator({ defaults }: { defaults?: LotSimDefaults }) {
       {result ? (
         <div
           key={`${result.totalLot}-${result.totalFloatingUsd}-${result.levels.length}`}
-          className="animate-in fade-in-0 slide-in-from-bottom-2 space-y-5 duration-300"
+          className="animate-in fade-in-0 slide-in-from-bottom-2 space-y-4 md:space-y-5 duration-300"
         >
       <div className="grid grid-cols-2 gap-2.5">
         <SummaryCard
@@ -272,7 +272,7 @@ export function LotSimulator({ defaults }: { defaults?: LotSimDefaults }) {
         />
       </div>
 
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-border/80 bg-card px-4 py-3">
+      <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card px-4 py-3">
         <p className="type-caption text-muted-foreground">
           Total Lot (semua level)
         </p>
@@ -281,7 +281,7 @@ export function LotSimulator({ defaults }: { defaults?: LotSimDefaults }) {
         </p>
       </div>
 
-      <section className="overflow-hidden rounded-lg border border-border/80 bg-card">
+      <section className="overflow-hidden rounded-2xl border border-border/80 bg-card">
         <p className="type-label border-b border-border/60 px-4 py-2.5 tracking-[0.12em] text-muted-foreground">
           Detail per level
         </p>
@@ -402,7 +402,7 @@ function SummaryCard({
   return (
     <div
       className={cn(
-        "rounded-lg border px-3.5 py-4",
+        "rounded-2xl border px-4 py-4",
         tone === "loss"
           ? "border-trading-loss/30 bg-trading-loss/5"
           : "border-trading-profit/30 bg-trading-profit/5",

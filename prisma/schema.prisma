@@ -165,6 +165,8 @@ model Terminal {
   serverBroker    String? @map("server_broker")
   createdById  String    @map("created_by_id")
   enabled       Boolean   @default(true)
+  /** Hidden from Staff; Super Admin and the owning member still see it. */
+  hidden        Boolean   @default(false)
   expiresAt     DateTime? @map("expires_at") // null = no expiry; licence end (UTC)
   lastSeenAt    DateTime? @map("last_seen_at")
   createdAt     DateTime  @default(now()) @map("created_at")

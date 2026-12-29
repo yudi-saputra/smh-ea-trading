@@ -27,13 +27,13 @@ export default async function MemberAccountPage() {
   });
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 md:space-y-5">
       <MemberAutoRefresh everyMs={15000} />
 
       {terminals.length === 0 ? (
         <MemberAccountsEmpty className="rounded-2xl border border-border/80 bg-card" />
       ) : (
-        <ul className="space-y-3">
+        <ul className="space-y-4 md:space-y-5">
           {terminals.map((t) => {
             const exp = expiryStatus(t.expiresAt);
             return (

@@ -423,7 +423,7 @@ export function UsersTable({
           return (
             <div className="flex justify-end gap-1">
               <DataTableAction
-                label="Show"
+                label="Detail"
                 disabled={busy}
                 onClick={() => openView(u)}
               >

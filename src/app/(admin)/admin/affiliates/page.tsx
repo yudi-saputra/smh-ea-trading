@@ -46,7 +46,6 @@ export default async function AdminAffiliatesPage() {
     <AffiliatesTable
       header={
         <div className="space-y-1">
-          <h2 className="text-2xl font-semibold tracking-tight">Afiliator</h2>
           <p className="text-sm text-muted-foreground">
             Kelola kode referral. Member yang daftar dengan kode akan terhubung
             ke afiliator.

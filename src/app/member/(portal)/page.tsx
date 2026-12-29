@@ -79,7 +79,7 @@ export default async function MemberHomePage() {
           .join(" · ");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-5">
       <MemberAutoRefresh everyMs={15000} />
 
       <div className="space-y-1">

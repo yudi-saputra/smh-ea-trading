@@ -1,6 +1,4 @@
-/* SMH Member PWA — installable shell only (no offline cache).
- * Do NOT respondWith() API / banners / non-GET: avoids auth bugs + image latency. */
-const SW_REV = 3;
+const SW_REV = 4;
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -14,6 +12,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (
     event.request.method !== "GET" ||
+    url.origin !== self.location.origin || // cross-origin (e.g. Turnstile) — SW's CSP blocks these
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/banners/")
   ) {

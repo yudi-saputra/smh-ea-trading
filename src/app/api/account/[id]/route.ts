@@ -74,6 +74,7 @@ export async function PATCH(req: Request, { params }: Params) {
     const parsed = await parseJsonBody<{
       name?: string;
       enabled?: boolean;
+      hidden?: boolean;
       rotateApiKey?: boolean;
       expiresAt?: string | null;
       terminalId?: string;
@@ -87,6 +88,7 @@ export async function PATCH(req: Request, { params }: Params) {
     const data: {
       name?: string;
       enabled?: boolean;
+      hidden?: boolean;
       apiKeyHash?: string;
       apiKeyEnc?: string;
       expiresAt?: Date | null;
@@ -104,6 +106,11 @@ export async function PATCH(req: Request, { params }: Params) {
     if (typeof body.enabled === "boolean") {
       data.enabled = body.enabled;
       auditFields.push("enabled");
+    }
+    // PATCH is Super Admin only (canCreateTerminal above), so Staff cannot unhide.
+    if (typeof body.hidden === "boolean") {
+      data.hidden = body.hidden;
+      auditFields.push("hidden");
     }
 
     if (typeof body.terminalId === "string") {
@@ -213,6 +220,7 @@ export async function PATCH(req: Request, { params }: Params) {
           id: updated.id,
           terminalId: updated.terminalId,
           fields: auditFields,
+          ...(auditFields.includes("hidden") ? { hidden: updated.hidden } : {}),
           ...(auditFields.includes("expiresAt")
             ? { expiresAt: updated.expiresAt?.toISOString() ?? null }
             : {}),

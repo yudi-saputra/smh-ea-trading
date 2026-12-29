@@ -220,9 +220,10 @@ export function homePathForRole(role: Role) {
   return "/admin";
 }
 
-/** Terminal list scope: Super Admin + Staff see all; others match nothing. */
+/** Terminal list scope: Super Admin sees all, Staff sees non-hidden; others match nothing. */
 export function terminalOwnerFilter(user: SessionUser) {
-  if (canViewAccounts(user.role)) return {};
+  if (user.role === Role.SUPER_ADMIN) return {};
+  if (user.role === Role.STAFF) return { hidden: false };
   // Impossible id - never leak rows if a non-viewer calls list by mistake.
   return { id: "__none__" };
 }
@@ -235,6 +236,7 @@ export async function getTerminalForUser(
 
   const terminal = await prisma.terminal.findFirst({
     where: {
+      ...terminalOwnerFilter(user),
       OR: [{ id: idOrTerminalId }, { terminalId: idOrTerminalId }],
     },
     include: {

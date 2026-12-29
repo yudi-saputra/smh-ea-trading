@@ -58,7 +58,7 @@ export function DataTableSearch({
   className?: string;
 }) {
   return (
-    <div className={cn("relative w-full max-w-sm", className)}>
+    <div className={cn("relative w-full sm:max-w-sm", className)}>
       <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
       <Input
         value={value}
@@ -92,7 +92,7 @@ export function DataTableToolbar({
 export function DataTableColumnToggle<TData>({
   table,
   className,
-  label = "Filter",
+  label = "Kolom",
 }: {
   table: Table<TData>;
   className?: string;
@@ -232,7 +232,7 @@ export function DataTableCard({
       )}
     >
       {toolbar ? (
-        <div className="border-b border-border/40 px-3 py-3">{toolbar}</div>
+        <div className="border-b border-border/40 px-4 py-3">{toolbar}</div>
       ) : null}
       {scrollClassName === false ? (
         children
@@ -242,7 +242,7 @@ export function DataTableCard({
         </div>
       )}
       {footer ? (
-        <div className="border-t border-border/40 px-3 py-2.5">{footer}</div>
+        <div className="border-t border-border/40 px-4 py-3">{footer}</div>
       ) : null}
     </div>
   );
@@ -277,17 +277,16 @@ export function DataTablePagination<TData>({ table }: { table: Table<TData> }) {
   const { pageIndex, pageSize } = table.getState().pagination;
   const pageCount = Math.max(table.getPageCount(), 1);
   const total = table.getFilteredRowModel().rows.length;
-  const selected = table.getFilteredSelectedRowModel().rows.length;
 
   return (
     <div className="flex items-center justify-between gap-4">
-      <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
-        {selected} of {total} row(s) selected.
+      <div className="shrink-0 text-sm text-muted-foreground">
+        {total} data
       </div>
-      <div className="flex w-full items-center gap-8 lg:w-fit">
+      <div className="flex flex-1 items-center justify-end gap-3 lg:flex-none lg:gap-8">
         <div className="hidden items-center gap-2 lg:flex">
           <span className="text-sm font-medium whitespace-nowrap">
-            Rows per page
+            Baris per halaman
           </span>
           <Select
             value={String(pageSize)}
@@ -306,16 +305,16 @@ export function DataTablePagination<TData>({ table }: { table: Table<TData> }) {
           </Select>
         </div>
         <div className="flex w-fit items-center justify-center text-sm font-medium">
-          Page {pageIndex + 1} of {pageCount}
+          Hal. {pageIndex + 1} / {pageCount}
         </div>
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="flex items-center gap-2">
           <Button
             variant="outline"
             size="icon"
             className="hidden size-8 bg-background lg:flex"
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
-            aria-label="First page"
+            aria-label="Halaman pertama"
           >
             <ChevronsLeftIcon />
           </Button>
@@ -325,7 +324,7 @@ export function DataTablePagination<TData>({ table }: { table: Table<TData> }) {
             className="size-8 bg-background"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
-            aria-label="Previous page"
+            aria-label="Halaman sebelumnya"
           >
             <ChevronLeftIcon />
           </Button>
@@ -335,7 +334,7 @@ export function DataTablePagination<TData>({ table }: { table: Table<TData> }) {
             className="size-8 bg-background"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
-            aria-label="Next page"
+            aria-label="Halaman berikutnya"
           >
             <ChevronRightIcon />
           </Button>
@@ -345,7 +344,7 @@ export function DataTablePagination<TData>({ table }: { table: Table<TData> }) {
             className="hidden size-8 bg-background lg:flex"
             onClick={() => table.setPageIndex(pageCount - 1)}
             disabled={!table.getCanNextPage()}
-            aria-label="Last page"
+            aria-label="Halaman terakhir"
           >
             <ChevronsRightIcon />
           </Button>

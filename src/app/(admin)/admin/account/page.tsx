@@ -75,6 +75,7 @@ export default async function AdminAccountPage() {
     id: t.id,
     terminalId: t.terminalId,
     name: t.name,
+    hidden: t.hidden,
     online: isOnline(t.lastSeenAt),
     eaStatus: t.snapshot?.status ?? "—",
     balance: t.snapshot?.balance != null ? String(t.snapshot.balance) : null,
@@ -108,7 +109,6 @@ export default async function AdminAccountPage() {
     <AccountsTable
       header={
         <div className="space-y-1">
-          <h2 className="text-2xl font-semibold tracking-tight">Daftar Akun EA</h2>
           <p className="text-sm text-muted-foreground">
             {canMutate
               ? "Daftar Account EA yang terhubung dengan member."

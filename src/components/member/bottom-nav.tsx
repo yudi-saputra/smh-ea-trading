@@ -20,7 +20,7 @@ const TABS = [
   },
   {
     href: "/member/profile",
-    label: "Profile",
+    label: "Profil",
     icon: UserIcon,
     match: (p: string) => p.startsWith("/member/profile"),
   },

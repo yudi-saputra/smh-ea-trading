@@ -27,7 +27,7 @@ export default async function MemberProfilePage() {
   if (!member) redirect("/member/login");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-5">
       <MemberProfileCard
         name={member.name}
         email={member.email}

@@ -64,7 +64,7 @@ export function AppSidebar({
     ...(showTerminals
       ? [
           {
-            title: "DaftarMember",
+            title: "Daftar Member",
             url: "/admin/members",
             icon: <UserRoundIcon />,
             isActive: pathname.startsWith("/admin/members"),
@@ -110,7 +110,7 @@ export function AppSidebar({
   const groups = [
     ...(platformItems.length ? [{ items: platformItems }] : []),
     ...(contentItems.length
-      ? [{ label: "Main Menu", items: contentItems }]
+      ? [{ label: "Konten", items: contentItems }]
       : []),
     ...(systemItems.length ? [{ label: "Sistem", items: systemItems }] : []),
   ];

@@ -56,6 +56,10 @@ export function DatePicker({
   const [open, setOpen] = useState(false);
   const selected = value ? parseYmd(value) : undefined;
   const showClear = allowClear && !!selected && !disabled;
+  // Without explicit bounds the year dropdown stops at the current year.
+  const thisYear = new Date().getFullYear();
+  const startYear = Math.min(thisYear, selected?.getFullYear() ?? thisYear);
+  const endYear = Math.max(thisYear + 10, selected?.getFullYear() ?? thisYear);
 
   return (
     <div className={cn("relative", className)}>
@@ -84,6 +88,8 @@ export function DatePicker({
           <Calendar
             mode="single"
             captionLayout="dropdown"
+            startMonth={new Date(startYear, 0)}
+            endMonth={new Date(endYear, 11)}
             selected={selected}
             defaultMonth={selected}
             onSelect={(date) => {

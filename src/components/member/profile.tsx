@@ -146,7 +146,7 @@ const SOCIAL_LINKS = [
 
 export function MemberSocialLinks() {
   return (
-    <section className="space-y-3">
+    <section className="space-y-2">
       <h3 className="type-ui font-semibold tracking-tight">Social Media</h3>
       <div className="flex items-center justify-center gap-5">
         {SOCIAL_LINKS.map((item) => (
